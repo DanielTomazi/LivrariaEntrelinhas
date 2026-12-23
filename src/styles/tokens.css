@@ -1,0 +1,49 @@
+:root {
+  /* Cores: papel, tinta e terracota (inspirada no logo) */
+  --paper: #fbf7f0;
+  --paper-2: #f4ede2;
+  --paper-3: #ebe1d2;
+  --surface: #ffffff;
+  --ink: #1f1a17;
+  --ink-2: #3a332e;
+  --ink-soft: #5c544d;
+  --muted: #8a8079;
+  --line: #e4d9ca;
+  --line-strong: #d3c5b2;
+
+  --accent: #b83a2e;
+  --accent-hover: #9a2f25;
+  --accent-soft: #f6e2db;
+  --accent-light: #ff8a80;
+  --gold: #b8893b;
+
+  --on-dark: #f4ede2;
+  --on-dark-soft: #b9ada0;
+
+  /* Tipografia */
+  --font-serif: 'Fraunces', 'Georgia', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --fs-h3: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+  --fs-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(5rem, 10vw, 8.5rem);
+  --header-h: 76px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+
+  --shadow-sm: 0 1px 2px rgb(31 26 23 / 0.06);
+  --shadow-md: 0 8px 24px -12px rgb(31 26 23 / 0.18);
+  --shadow-lg: 0 24px 48px -20px rgb(31 26 23 / 0.28);
+  --shadow-book: 0 18px 36px -14px rgb(31 26 23 / 0.45), 0 4px 10px -4px rgb(31 26 23 / 0.2);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

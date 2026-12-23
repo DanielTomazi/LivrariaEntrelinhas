@@ -1,0 +1,13 @@
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.rating svg {
+  color: var(--gold);
+  fill: var(--gold);
+}
