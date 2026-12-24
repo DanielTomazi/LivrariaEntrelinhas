@@ -1,0 +1,44 @@
+.page {
+  padding-bottom: var(--section-y);
+}
+
+.hero {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2rem, 4vw, 3rem);
+  background: linear-gradient(180deg, var(--paper-2), var(--paper));
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.title {
+  margin-top: 1.25rem;
+  font-size: var(--fs-h1);
+}
+
+.title em {
+  color: var(--accent);
+}
+
+.subtitle {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 2.25rem 1.75rem;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+  }
+}

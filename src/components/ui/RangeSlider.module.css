@@ -1,0 +1,70 @@
+.slider {
+  position: relative;
+  height: 28px;
+}
+
+.track {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--line) var(--low),
+    var(--accent) var(--low),
+    var(--accent) var(--high),
+    var(--line) var(--high)
+  );
+}
+
+.slider input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+}
+
+.slider input::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+  pointer-events: auto;
+  appearance: none;
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.slider input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.slider input:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+  cursor: grabbing;
+}
+
+.slider input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.values {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}

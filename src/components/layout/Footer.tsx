@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, AtSign } from 'lucide-react';
+import { Link } from 'react-router';
 import { Logo } from '@/components/ui/Logo';
 import { FacebookIcon, InstagramIcon, LinkedinIcon, YoutubeIcon } from '@/components/ui/SocialIcons';
-import { useToast } from '@/context/ToastContext';
 import { categories } from '@/data/books';
-import { contactInfo, navLinks } from '@/data/site';
+import { contactInfo } from '@/data/site';
+import { useToast } from '@/features/toast/ToastContext';
+import { isValidEmail } from '@/utils/validation';
 import styles from './Footer.module.css';
 
 const socials = [
@@ -14,7 +16,13 @@ const socials = [
   { label: 'YouTube', icon: YoutubeIcon },
 ];
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const pages = [
+  { to: '/', label: 'Início' },
+  { to: '/catalogo', label: 'Catálogo' },
+  { to: '/favoritos', label: 'Favoritos' },
+  { to: '/#sobre', label: 'Nossa história' },
+  { to: '/#contato', label: 'Contato' },
+];
 
 export function Footer() {
   const { notify } = useToast();
@@ -22,7 +30,7 @@ export function Footer() {
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    if (!EMAIL_PATTERN.test(email.trim())) {
+    if (!isValidEmail(email)) {
       notify('Informe um e-mail válido para assinar a newsletter.', 'error');
       return;
     }
@@ -77,9 +85,9 @@ export function Footer() {
           <div>
             <h3 className={styles.title}>Navegação</h3>
             <ul className={styles.list}>
-              {navLinks.map((link) => (
-                <li key={link.id}>
-                  <a href={`#${link.id}`}>{link.label}</a>
+              {pages.map((page) => (
+                <li key={page.to}>
+                  <Link to={page.to}>{page.label}</Link>
                 </li>
               ))}
             </ul>
@@ -90,7 +98,7 @@ export function Footer() {
             <ul className={styles.list}>
               {categories.map((category) => (
                 <li key={category.id}>
-                  <a href="#catalogo">{category.label}</a>
+                  <Link to={`/catalogo?categoria=${category.id}`}>{category.label}</Link>
                 </li>
               ))}
             </ul>

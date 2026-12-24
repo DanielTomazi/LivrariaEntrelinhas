@@ -1,0 +1,77 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s var(--ease-spring);
+}
+
+.button:active {
+  transform: scale(0.9);
+}
+
+.floating {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+}
+
+.floating:hover {
+  background: var(--surface);
+}
+
+.outline {
+  min-height: 50px;
+  padding: 0 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.outline:hover {
+  border-color: var(--ink);
+}
+
+.active {
+  color: var(--accent);
+}
+
+.active svg {
+  fill: currentColor;
+  animation: beat 0.45s var(--ease-spring);
+}
+
+.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 var(--accent);
+  animation: ring 0.6s ease-out;
+  pointer-events: none;
+}
+
+@keyframes beat {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes ring {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}

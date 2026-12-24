@@ -1,10 +1,3 @@
-export const navLinks = [
-  { id: 'inicio', label: 'Início' },
-  { id: 'catalogo', label: 'Catálogo' },
-  { id: 'sobre', label: 'Sobre' },
-  { id: 'contato', label: 'Contato' },
-] as const;
-
 export const contactInfo = {
   address: { street: 'Rua dos Livros, 123, Centro', city: 'São Paulo', state: 'SP', zip: '01234-567' },
   phone: { display: '(11) 1234-5678', href: 'tel:+551112345678' },

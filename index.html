@@ -9,6 +9,15 @@
       content="Descubra livros cuidadosamente selecionados na Livraria Entrelinhas: ficção, tecnologia, ciência e desenvolvimento pessoal."
     />
     <meta name="theme-color" content="#FBF7F0" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('entrelinhas:theme');
+          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
     <meta property="og:title" content="Livraria Entrelinhas" />
     <meta property="og:description" content="Uma curadoria literária feita com carinho. Encontre seu próximo livro favorito." />
     <meta property="og:type" content="website" />

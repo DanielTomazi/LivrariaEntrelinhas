@@ -1,0 +1,79 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 44px;
+  padding: 0 0.3rem 0 0.9rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  transition: border-color 0.2s;
+}
+
+.field:focus-within {
+  border-color: var(--ink);
+  border-style: solid;
+}
+
+.invalid {
+  border-color: var(--accent);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.field button {
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.field button:hover {
+  background: var(--paper-3);
+}
+
+.error {
+  margin-top: 0.4rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.applied {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.6rem 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+  font-size: 0.85rem;
+}
+
+.applied span {
+  flex: 1;
+  color: var(--ink-2);
+}
+
+.applied button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
+
+.applied button:hover {
+  background: var(--paper-3);
+}

@@ -1,0 +1,95 @@
+.cover {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 3px 7px 7px 3px;
+  background: var(--paper-3);
+  box-shadow: var(--shadow-book);
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Lombada e brilho: dão volume tanto às fotos quanto às capas geradas */
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.28) 0, rgb(255 255 255 / 0.18) 2.5%, rgb(0 0 0 / 0.08) 4.5%, transparent 9%),
+    linear-gradient(115deg, transparent 55%, rgb(255 255 255 / 0.1) 70%, transparent 80%);
+  pointer-events: none;
+}
+
+/* ---------- Capa tipográfica ---------- */
+
+.art {
+  display: flex;
+  flex-direction: column;
+  background: var(--cover-bg);
+  color: var(--cover-fg);
+}
+
+.motif {
+  position: absolute;
+  inset: 4% 0 auto;
+  width: 100%;
+  height: 62%;
+  z-index: 0;
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5cqi;
+  margin-top: auto;
+  padding: 0 9cqi 15cqi 11cqi;
+}
+
+.author {
+  font-family: var(--font-sans);
+  font-size: 5.2cqi;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cover-accent);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 13cqi;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 144;
+  text-wrap: balance;
+}
+
+.subtitle {
+  font-family: var(--font-serif);
+  font-size: 5.6cqi;
+  font-style: italic;
+  line-height: 1.25;
+  opacity: 0.8;
+}
+
+.publisher {
+  position: absolute;
+  right: 8cqi;
+  bottom: 5.5cqi;
+  z-index: 1;
+  font-family: var(--font-sans);
+  font-size: 3.8cqi;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}

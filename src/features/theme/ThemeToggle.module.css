@@ -1,0 +1,29 @@
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  color: var(--ink);
+  overflow: hidden;
+  transition: background-color 0.2s;
+}
+
+.toggle:hover {
+  background: var(--paper-3);
+}
+
+.icon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.5s var(--ease-spring),
+    opacity 0.3s;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(120%) rotate(90deg);
+}

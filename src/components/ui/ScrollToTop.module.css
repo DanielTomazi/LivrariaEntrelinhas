@@ -33,3 +33,9 @@
   background: var(--ink);
   color: var(--paper);
 }
+
+@media (max-width: 767px) {
+  .button {
+    display: none;
+  }
+}

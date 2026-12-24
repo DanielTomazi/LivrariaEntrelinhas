@@ -1,0 +1,59 @@
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 6vw, 4rem);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent-light) 18%, transparent), transparent 65%),
+    var(--paper-2);
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.book {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  z-index: 1;
+  width: min(300px, 70%);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease-out);
+  animation: book-enter 0.8s var(--ease-out) both;
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 3px 7px 7px 3px;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.28), transparent 55%);
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.stage:hover .glare {
+  opacity: 1;
+}
+
+.shadow {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  width: 46%;
+  height: 22px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.25);
+  filter: blur(16px);
+  transform: translateX(-50%);
+}
+
+@keyframes book-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotateY(-12deg);
+  }
+}

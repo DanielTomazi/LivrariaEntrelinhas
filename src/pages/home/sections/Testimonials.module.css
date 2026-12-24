@@ -1,0 +1,85 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 2.25rem 2rem 2rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.card:nth-child(2) {
+  background: var(--inverse);
+  border-color: var(--inverse);
+  color: var(--on-dark);
+}
+
+.icon {
+  color: var(--accent);
+}
+
+.card:nth-child(2) .icon {
+  color: var(--accent-light);
+}
+
+.card blockquote {
+  flex: 1;
+  margin-top: 1.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.card:nth-child(2) .author {
+  border-color: rgb(244 237 226 / 0.14);
+}
+
+.author strong,
+.author span span {
+  display: block;
+}
+
+.author strong {
+  font-weight: 600;
+}
+
+.author span span {
+  color: var(--muted);
+}
+
+.card:nth-child(2) .author span span {
+  color: var(--on-dark-soft);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,153 @@
+.summary {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.toggle::-webkit-details-marker {
+  display: none;
+}
+
+.toggle small {
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+.toggleTotal {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.toggleTotal svg {
+  transition: transform 0.3s;
+}
+
+.summary[open] .toggleTotal svg {
+  transform: rotate(180deg);
+}
+
+.body {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.items {
+  display: grid;
+  gap: 1rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.items li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.thumb {
+  position: relative;
+}
+
+.qty {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  z-index: 5;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}
+
+.itemInfo p {
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.itemInfo small {
+  color: var(--muted);
+}
+
+.totals {
+  display: grid;
+  gap: 0.45rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.totals dt {
+  color: var(--ink-soft);
+}
+
+.positive dd {
+  color: var(--success);
+  font-weight: 500;
+}
+
+.total {
+  margin-top: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.total dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.total dd {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .toggle {
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-size: 1.1rem;
+  }
+
+  .toggle small {
+    display: block;
+  }
+
+  .toggleTotal {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .body {
+    padding: 0 1.25rem 1.25rem;
+  }
+}

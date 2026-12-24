@@ -7,7 +7,9 @@ interface DialogProps {
   open: boolean;
   onClose: () => void;
   label: string;
-  variant?: 'center' | 'drawer';
+  /** center: modal centralizado · right/left: gaveta lateral · palette: busca no topo */
+  variant?: 'center' | 'right' | 'left' | 'palette';
+  showClose?: boolean;
   children: ReactNode;
 }
 
@@ -15,20 +17,27 @@ interface DialogProps {
  * Diálogo acessível baseado no elemento nativo <dialog>:
  * foco preso, fechamento com Esc e clique no fundo.
  */
-export function Dialog({ open, onClose, label, variant = 'center', children }: DialogProps) {
+export function Dialog({ open, onClose, label, variant = 'center', showClose = true, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   useScrollLock(open);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      // O navegador foca o primeiro botão (fechar); o foco vai para o próprio diálogo
+      // para não exibir o anel de foco nele, mantendo a navegação por Tab a partir dali
+      if (document.activeElement === closeRef.current) dialog.focus();
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
   return (
     <dialog
       ref={ref}
+      tabIndex={-1}
       className={`${styles.dialog} ${styles[variant]}`}
       aria-label={label}
       onClose={onClose}
@@ -41,9 +50,11 @@ export function Dialog({ open, onClose, label, variant = 'center', children }: D
       }}
     >
       <div className={styles.body}>
-        <button type="button" className={styles.close} onClick={onClose} aria-label="Fechar">
-          <X size={20} />
-        </button>
+        {showClose && (
+          <button ref={closeRef} type="button" className={styles.close} onClick={onClose} aria-label="Fechar">
+            <X size={20} />
+          </button>
+        )}
         {open && children}
       </div>
     </dialog>

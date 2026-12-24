@@ -1,0 +1,31 @@
+.nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.nav li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav a {
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.nav [aria-current] {
+  color: var(--ink-2);
+  max-width: 28ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

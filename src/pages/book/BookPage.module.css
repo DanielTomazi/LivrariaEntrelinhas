@@ -1,0 +1,334 @@
+.page {
+  padding-bottom: var(--section-y);
+}
+
+.crumbs {
+  padding-block: 1.5rem 1.75rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.gallery {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title {
+  margin-top: 1rem;
+  font-size: var(--fs-h1);
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.author {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+.author a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.author a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.ratingButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.ratingButton:hover span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.priceBox {
+  width: 100%;
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.discount {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pix {
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.pix strong {
+  color: var(--success);
+}
+
+.stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.25rem;
+  color: var(--success);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.low {
+  color: var(--gold);
+}
+
+.buy {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+.addButton {
+  flex: 1;
+  min-height: 50px;
+}
+
+.secondary {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.secondary > * {
+  flex: 1;
+}
+
+.share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: border-color 0.2s;
+}
+
+.share:hover {
+  border-color: var(--ink);
+}
+
+.info > :global(*:last-child) {
+  width: 100%;
+}
+
+.perks {
+  display: grid;
+  gap: 0.7rem;
+  width: 100%;
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.perks li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.perks svg {
+  color: var(--accent);
+}
+
+.tabs {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+.tabCount {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--paper-3);
+  font-size: 0.75rem;
+}
+
+.synopsis {
+  display: grid;
+  gap: 1rem;
+  max-width: 760px;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+.lead {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.tags a {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.tags a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 3rem;
+  max-width: 760px;
+}
+
+.specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.specs dt {
+  color: var(--muted);
+}
+
+.specs dd {
+  font-weight: 500;
+  text-align: right;
+}
+
+.related {
+  margin-top: clamp(4rem, 8vw, 6rem);
+}
+
+/* Barra de compra fixa no celular */
+.stickyBar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .specs {
+    grid-template-columns: 1fr;
+  }
+
+  .stickyBar {
+    position: fixed;
+    inset: auto 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    z-index: 44;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem var(--gutter);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -10px 30px -18px rgb(0 0 0 / 0.3);
+    transform: translateY(calc(100% + var(--tabbar-h) + 20px));
+    transition:
+      transform 0.4s var(--ease-out),
+      bottom 0.35s var(--ease-out);
+  }
+
+  /* Quando a barra de abas se esconde ao rolar, a barra de compra desce junto */
+  :global(body:has([data-tabbar-hidden='true'])) .stickyBar {
+    bottom: env(safe-area-inset-bottom);
+  }
+
+  .stickyVisible {
+    transform: none;
+  }
+
+  .stickyInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    color: var(--muted);
+  }
+
+  .stickyTitle {
+    overflow: hidden;
+    max-width: 44vw;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stickyPrice {
+    font-family: var(--font-serif);
+    color: var(--ink);
+  }
+
+  .secondary {
+    flex-wrap: wrap;
+  }
+}
